@@ -1,6 +1,6 @@
 # Lan Trần — Freelance Digital Marketing Portfolio
 
-Trang Portfolio cá nhân của **Trần Thị Thu Lan** (4 năm kinh nghiệm Digital Marketing & Freelance), tối ưu cho triển khai miễn phí trên **Cloudflare Pages** (`lantran-marketing.pages.dev`).
+Trang Portfolio cá nhân của **Lan Trần** (4 năm kinh nghiệm Digital Marketing & Freelance), tối ưu cho triển khai miễn phí trên **Cloudflare Pages** (`lantran-marketing.pages.dev`).
 
 ## Nội dung chính
 - **Facebook Trọn Gói**: Báo cáo Meta Business Suite thực tế (203K+ views, 265 cuộc trò chuyện/30 ngày), Reels đạt 21K–28K views và mẫu bài đăng Fanpage.

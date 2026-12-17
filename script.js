@@ -3,55 +3,7 @@
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
-  const header = document.getElementById('siteHeader');
-  const navLinks = document.querySelectorAll('.nav-links a');
-  const sections = document.querySelectorAll('main section[id]');
-
-  // 1. Sticky header scroll state & active nav highlight
-  const onScroll = () => {
-    if (window.scrollY > 24) {
-      header.classList.add('is-scrolled');
-    } else {
-      header.classList.remove('is-scrolled');
-    }
-
-    let current = '';
-    sections.forEach((sec) => {
-      const top = sec.offsetTop - 130;
-      if (window.scrollY >= top) {
-        current = sec.getAttribute('id');
-      }
-    });
-
-    navLinks.forEach((link) => {
-      link.classList.toggle('is-active', link.getAttribute('href') === `#${current}`);
-    });
-  };
-
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-
-  // 2. Mobile drawer navigation
-  const mobileDrawer = document.getElementById('mobileDrawer');
-  const menuOpenBtn = document.getElementById('menuOpenBtn');
-  const menuCloseBtn = document.getElementById('menuCloseBtn');
-  const drawerLinks = document.querySelectorAll('.drawer-link');
-
-  const toggleDrawer = (open) => {
-    mobileDrawer.classList.toggle('is-open', open);
-    mobileDrawer.setAttribute('aria-hidden', String(!open));
-    menuOpenBtn.setAttribute('aria-expanded', String(open));
-    document.body.style.overflow = open ? 'hidden' : '';
-  };
-
-  menuOpenBtn?.addEventListener('click', () => toggleDrawer(true));
-  menuCloseBtn?.addEventListener('click', () => toggleDrawer(false));
-  mobileDrawer?.addEventListener('click', (e) => {
-    if (e.target === mobileDrawer) toggleDrawer(false);
-  });
-  drawerLinks.forEach((a) => a.addEventListener('click', () => toggleDrawer(false)));
-
-  // 3. Channel Tabs (Facebook / Google / TikTok)
+  // 1. Channel Tabs (Facebook / Google / TikTok)
   const channelTabs = document.querySelectorAll('.channel-tab');
   const channelPanels = document.querySelectorAll('.channel-panel');
 
@@ -69,7 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 4. Design Gallery Category Filter
+  // 2. Design Gallery Category Filter
   const filterBtns = document.querySelectorAll('.filter-btn');
   const galleryItems = document.querySelectorAll('.gallery-item');
 
@@ -84,7 +36,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 5. Fullscreen Image Lightbox
+  // 3. Fullscreen Image Lightbox
   const lightbox = document.getElementById('lightbox');
   const lightboxImg = document.getElementById('lightboxImg');
   const lightboxCaption = document.getElementById('lightboxCaption');
@@ -119,7 +71,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // 6. Interactive Brief Composer (Static-friendly Email & Zalo flow)
+  // 4. Interactive Brief Composer (Static-friendly Email & Zalo flow)
   const serviceChips = document.querySelectorAll('.service-chip');
   const briefForm = document.getElementById('briefForm');
   const copyZaloBtn = document.getElementById('copyZaloBtn');
@@ -134,19 +86,19 @@ document.addEventListener('DOMContentLoaded', () => {
   const buildBriefText = () => {
     const selected = Array.from(document.querySelectorAll('.service-chip.is-selected'))
       .map((c) => c.dataset.service);
-    const services = selected.length ? selected.join(', ') : 'Tư vấn Digital Marketing';
+    const services = selected.length ? selected.join(', ') : 'Hỗ trợ Digital Marketing';
     const name = document.getElementById('clientName').value.trim() || '(Chưa nhập tên)';
     const contact = document.getElementById('clientContact').value.trim() || '(Chưa nhập liên hệ)';
-    const note = document.getElementById('clientNote').value.trim() || 'Mong muốn trao đổi chi tiết hơn về kế hoạch và báo giá.';
+    const note = document.getElementById('clientNote').value.trim() || 'Mong muốn trao đổi chi tiết hơn về đầu việc và báo giá.';
 
-    return `Chào Lan Trần,\n\nMình muốn trao đổi hợp tác Freelance Digital Marketing:\n- Khách hàng / Thương hiệu: ${name}\n- Liên hệ: ${contact}\n- Hạng mục quan tâm: ${services}\n- Chi tiết nhu cầu: ${note}`;
+    return `Chào Lan Trần,\n\nMình muốn trao đổi job Freelance Digital Marketing:\n- Tên / Shop: ${name}\n- Liên hệ: ${contact}\n- Hạng mục cần hỗ trợ: ${services}\n- Chi tiết: ${note}`;
   };
 
   briefForm?.addEventListener('submit', (e) => {
     e.preventDefault();
-    const subject = encodeURIComponent('[Brief Dự Án] Trao đổi hợp tác Digital Marketing');
+    const subject = encodeURIComponent('[Job Freelance] Trao đổi hợp tác Digital Marketing');
     const body = encodeURIComponent(buildBriefText());
-    briefFeedback.textContent = 'Đang mở ứng dụng Email với nội dung Brief đã điền sẵn...';
+    briefFeedback.textContent = 'Đang mở ứng dụng Email với nội dung đã điền sẵn...';
     window.location.href = `mailto:lanlan180403@gmail.com?subject=${subject}&body=${body}`;
   });
 
@@ -154,14 +106,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const text = buildBriefText();
     try {
       await navigator.clipboard.writeText(text);
-      briefFeedback.textContent = 'Đã sao chép nội dung Brief! Đang mở Zalo 0399 770 418 để bạn dán gửi ngay.';
+      briefFeedback.textContent = 'Đã sao chép nội dung! Đang mở Zalo 0399 770 418 để bạn dán gửi ngay.';
     } catch {
       briefFeedback.textContent = 'Đang mở Zalo 0399 770 418 — bạn có thể nhắn trực tiếp cho Lan Trần nhé.';
     }
     window.open('https://zalo.me/0399770418', '_blank', 'noopener');
   });
 
-  // 7. Gentle Scroll Reveal with guaranteed visibility on hash jumps & fast scroll
+  // 5. Gentle Scroll Reveal with guaranteed visibility on hash jumps & fast scroll
   const revealEls = Array.from(document.querySelectorAll('.reveal:not(.is-visible)'));
   const revealInViewport = () => {
     const threshold = window.innerHeight + 60;
