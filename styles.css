@@ -310,126 +310,135 @@ button {
   line-height: 1.4;
 }
 
-/* Hero Visual Collage — Real Portfolio Showcase */
+/* Hero Visual — Clean Personal Portrait Card */
 .hero__visual {
   position: relative;
-}
-
-.hero-collage {
-  display: grid;
-  grid-template-columns: 1.06fr 0.94fr;
-  gap: 1rem;
-  align-items: start;
-}
-
-.hero-collage__col {
   display: flex;
-  flex-direction: column;
-  gap: 1rem;
+  justify-content: center;
 }
 
-.hero-collage__col--offset {
-  margin-top: 1.35rem;
-}
-
-.hero-shot {
-  position: relative;
-  border-radius: var(--radius-md);
-  overflow: hidden;
+.hero-profile-card {
+  width: 100%;
+  max-width: 440px;
   background-color: var(--white);
-  border: 1px solid rgba(19, 37, 40, 0.08);
-  box-shadow: var(--shadow-md);
-  cursor: zoom-in;
-  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
-}
-
-.hero-shot:hover {
-  transform: translateY(-4px);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid rgba(133, 206, 206, 0.55);
   box-shadow: var(--shadow-lg);
 }
 
-.hero-shot--square img {
-  aspect-ratio: 1 / 1;
+.hero-profile-card__cover {
+  height: 152px;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #85CECE 0%, #B8E5E5 52%, #E5F4F4 100%);
 }
 
-.hero-shot--portrait img {
-  aspect-ratio: 3 / 3.95;
-}
-
-.hero-shot img {
+.hero-profile-card__cover img {
   width: 100%;
+  height: 100%;
   object-fit: cover;
-  transition: transform 0.65s var(--ease);
+  opacity: 0.42;
+  mix-blend-mode: multiply;
 }
 
-.hero-shot:hover img {
-  transform: scale(1.03);
+.hero-profile-card__body {
+  padding: 0 2rem 2rem;
+  text-align: center;
+  position: relative;
 }
 
-.hero-shot__tag {
-  display: block;
-  padding: 0.55rem 0.85rem;
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: var(--ink-secondary);
-  background-color: var(--white);
-  border-top: 1px solid var(--border);
+.hero-profile-card__avatar-wrap {
+  width: 146px;
+  height: 146px;
+  margin: -73px auto 1rem;
+  padding: 5px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, var(--aqua-splash), #D2EEEE);
+  box-shadow: 0 12px 28px rgba(15, 43, 47, 0.12);
+  position: relative;
+  z-index: 2;
 }
 
-/* Signature Card inside Hero Collage */
-.hero-signature {
-  background: var(--white);
-  border-radius: var(--radius-md);
-  padding: 1.15rem 1.2rem;
-  border: 1px solid rgba(133, 206, 206, 0.65);
-  box-shadow: var(--shadow-sm);
-  display: flex;
-  align-items: center;
-  gap: 0.95rem;
-}
-
-.hero-signature__avatar {
-  width: 64px;
-  height: 64px;
+.hero-profile-card__avatar {
+  width: 100%;
+  height: 100%;
   border-radius: 50%;
   object-fit: cover;
-  border: 2.5px solid var(--aqua-splash);
-  flex-shrink: 0;
+  border: 4px solid var(--white);
+  background-color: var(--ivory);
 }
 
-.hero-signature__name {
+.hero-profile-card__name {
   font-family: var(--font-display);
-  font-size: 1.15rem;
+  font-size: 1.55rem;
   font-weight: 700;
   color: var(--ink);
   line-height: 1.2;
 }
 
-.hero-signature__meta {
-  font-size: 0.78rem;
+.hero-profile-card__role {
+  font-size: 0.9rem;
   color: var(--ink-secondary);
-  margin-top: 0.15rem;
+  margin-top: 0.25rem;
 }
 
-.hero-signature__status {
+.hero-profile-card__status {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  margin-top: 0.45rem;
-  font-size: 0.72rem;
+  gap: 0.45rem;
+  margin-top: 0.9rem;
+  font-size: 0.78rem;
   font-weight: 500;
   color: var(--aqua-deep);
   background-color: var(--aqua-mist);
-  padding: 0.22rem 0.65rem;
+  padding: 0.35rem 0.9rem;
   border-radius: 999px;
 }
 
-.hero-signature__chip {
+.hero-profile-card__chip {
   width: 8px;
   height: 8px;
   border-radius: 2px;
   background-color: var(--aqua-splash);
   flex-shrink: 0;
+}
+
+.hero-profile-card__details {
+  margin-top: 1.5rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--border);
+  text-align: left;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.hero-profile-card__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  font-size: 0.84rem;
+}
+
+.hero-profile-card__row span {
+  color: var(--ink-muted);
+  flex-shrink: 0;
+}
+
+.hero-profile-card__row strong {
+  color: var(--ink);
+  font-weight: 500;
+  text-align: right;
+}
+
+.hero-profile-card__row a {
+  color: var(--aqua-deep);
+  font-weight: 600;
+}
+
+.hero-profile-card__row a:hover {
+  text-decoration: underline;
 }
 
 /* Written Fanpage Content Grid & Catalogue Publication Showcase */
@@ -1161,12 +1170,16 @@ button {
 }
 
 .gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.5rem;
+  column-count: 3;
+  column-gap: 1.5rem;
 }
 
 .gallery-item {
+  break-inside: avoid;
+  -webkit-column-break-inside: avoid;
+  display: inline-block;
+  width: 100%;
+  margin-bottom: 1.5rem;
   background-color: var(--white);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
@@ -1179,42 +1192,25 @@ button {
   display: none;
 }
 
-.gallery-item--wide {
-  grid-column: span 2;
-}
-
 .gallery-item:hover {
   transform: translateY(-4px);
   box-shadow: var(--shadow-md);
 }
 
 .gallery-item__media {
-  aspect-ratio: 1 / 1;
   overflow: hidden;
-  background-color: var(--stone);
-}
-
-.gallery-item--wide .gallery-item__media {
-  aspect-ratio: 2 / 1;
+  background-color: var(--white);
 }
 
 .gallery-item__media img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
+  display: block;
   transition: transform 0.65s var(--ease);
 }
 
-.gallery-item--contain .gallery-item__media {
-  background-color: var(--white);
-}
-
-.gallery-item--contain .gallery-item__media img {
-  object-fit: contain;
-}
-
 .gallery-item:hover .gallery-item__media img {
-  transform: scale(1.04);
+  transform: scale(1.025);
 }
 
 .gallery-item__footer {
@@ -1705,8 +1701,8 @@ button {
     grid-template-columns: 1fr;
   }
 
-  .hero-collage {
-    max-width: 640px;
+  .hero-profile-card {
+    max-width: 480px;
   }
 
   .content-grid {
@@ -1715,6 +1711,10 @@ button {
 
   .pub-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .gallery-grid {
+    column-count: 2;
   }
 
   .proof-grid-4,
@@ -1728,21 +1728,12 @@ button {
   .services-grid,
   .proof-grid-2,
   .proof-grid-3,
-  .content-grid,
-  .gallery-grid {
+  .content-grid {
     grid-template-columns: 1fr;
   }
 
   .pub-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .gallery-item--wide {
-    grid-column: span 1;
-  }
-
-  .gallery-item--wide .gallery-item__media {
-    aspect-ratio: 16 / 9;
   }
 
   .form-row {
@@ -1760,26 +1751,16 @@ button {
     gap: 1rem;
   }
 
-  .hero-collage {
-    grid-template-columns: 1fr;
+  .hero-profile-card__body {
+    padding: 0 1.35rem 1.5rem;
   }
 
-  .hero-collage__col--offset {
-    margin-top: 0;
+  .gallery-grid {
+    column-count: 1;
   }
 
   .phone-grid {
     grid-template-columns: 1fr;
-  }
-
-  .hero-signature {
-    padding: 1rem;
-    gap: 0.85rem;
-  }
-
-  .hero-signature__avatar {
-    width: 56px;
-    height: 56px;
   }
 
   .channel-tabs {

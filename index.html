@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=6" />
+  <link rel="stylesheet" href="styles.css?v=7" />
 </head>
 <body>
 
@@ -59,38 +59,37 @@
         </div>
 
         <div class="hero__visual reveal is-visible">
-          <div class="hero-collage">
-            <div class="hero-collage__col">
-              <div class="hero-shot hero-shot--square" data-lightbox="assets/design-royal-2010.webp" data-caption="Royal Lighting — Ấn phẩm bài đăng dịp 20/10 kèm ưu đãi 5%.">
-                <img src="assets/design-royal-2010.webp" alt="Thiết kế chiến dịch 20/10 Royal Lighting" />
-                <span class="hero-shot__tag">Royal Lighting · Social</span>
+          <aside class="hero-profile-card" aria-label="Thông tin cá nhân Lan Trần">
+            <div class="hero-profile-card__cover">
+              <img src="assets/hero-aqua-editorial.webp" alt="" aria-hidden="true" />
+            </div>
+            <div class="hero-profile-card__body">
+              <div class="hero-profile-card__avatar-wrap">
+                <img src="assets/avatar-lan.webp" alt="Ảnh cá nhân Lan Trần" class="hero-profile-card__avatar" />
+              </div>
+              <div class="hero-profile-card__name">Lan Trần</div>
+              <div class="hero-profile-card__role">Freelance Digital Marketing</div>
+              <div class="hero-profile-card__status">
+                <span class="hero-profile-card__chip" aria-hidden="true"></span>
+                Đang nhận job · Làm online linh hoạt
               </div>
 
-              <div class="hero-signature">
-                <img src="assets/avatar-lan.webp" alt="Chân dung Lan Trần" class="hero-signature__avatar" />
-                <div>
-                  <div class="hero-signature__name">Lan Trần</div>
-                  <div class="hero-signature__meta">Freelance Digital Marketing</div>
-                  <div class="hero-signature__status">
-                    <span class="hero-signature__chip" aria-hidden="true"></span>
-                    Đang nhận job · Online linh hoạt
-                  </div>
+              <div class="hero-profile-card__details">
+                <div class="hero-profile-card__row">
+                  <span>Kênh chính</span>
+                  <strong>Facebook · SEO Google · TikTok</strong>
+                </div>
+                <div class="hero-profile-card__row">
+                  <span>Thế mạnh</span>
+                  <strong>Nội thất &amp; Đèn trang trí cao cấp</strong>
+                </div>
+                <div class="hero-profile-card__row">
+                  <span>Zalo / SĐT</span>
+                  <a href="https://zalo.me/0399770418" target="_blank" rel="noopener">0399 770 418</a>
                 </div>
               </div>
             </div>
-
-            <div class="hero-collage__col hero-collage__col--offset">
-              <div class="hero-shot hero-shot--portrait" data-lightbox="assets/profile-hoanggia-cover.webp" data-caption="Company Profile Hoàng Gia Lighting 2025 (36 trang) — Bìa hồ sơ năng lực dự án.">
-                <img src="assets/profile-hoanggia-cover.webp" alt="Bìa Company Profile Hoàng Gia Lighting 2025" />
-                <span class="hero-shot__tag">Profile · 36 trang</span>
-              </div>
-
-              <div class="hero-shot hero-shot--square" data-lightbox="assets/design-hoanggia-bietthu.webp" data-caption="Hoàng Gia Lighting — Ảnh nhật ký lắp đèn biệt thự Quảng Bình kèm thông số sản phẩm.">
-                <img src="assets/design-hoanggia-bietthu.webp" alt="Công trình lắp đèn biệt thự Hoàng Gia Lighting" />
-                <span class="hero-shot__tag">Hoàng Gia · Công trình</span>
-              </div>
-            </div>
-          </div>
+          </aside>
         </div>
       </div>
     </section>
@@ -703,7 +702,6 @@
         <div class="pub-block reveal">
           <div class="subsection-label" style="margin-top:0;">
             <h3>Catalogue sản phẩm &amp; Hồ sơ năng lực (Profile PDF)</h3>
-            <span>Trích xuất trực tiếp từ bản dàn trang Hoàng Gia Lighting (36 trang) &amp; SOHOBI Lighting (33 trang)</span>
           </div>
 
           <div class="pub-grid">
@@ -765,8 +763,8 @@
           <span>Thực hiện đa ngành, nổi bật là Nội thất &amp; Đèn trang trí cao cấp</span>
         </div>
 
-        <div class="gallery-grid" id="designGallery">
-          <article class="gallery-item reveal" data-lightbox="assets/design-royal-2010.webp" data-caption="Royal Lighting — Ảnh bài đăng dịp 20/10 kèm ưu đãi 5%.">
+        <div class="gallery-grid reveal" id="designGallery">
+          <article class="gallery-item" data-lightbox="assets/design-royal-2010.webp" data-caption="Royal Lighting — Ảnh bài đăng dịp 20/10 kèm ưu đãi 5%.">
             <div class="gallery-item__media">
               <img src="assets/design-royal-2010.webp" alt="Thiết kế chiến dịch 20/10 Royal Lighting" />
             </div>
@@ -776,7 +774,7 @@
             </div>
           </article>
 
-          <article class="gallery-item reveal" data-lightbox="assets/design-royal-vanhoa.webp" data-caption="Royal Lighting — Ảnh chúc mừng Ngày Văn Hóa Việt Nam 24/11.">
+          <article class="gallery-item" data-lightbox="assets/design-royal-vanhoa.webp" data-caption="Royal Lighting — Ảnh chúc mừng Ngày Văn Hóa Việt Nam 24/11.">
             <div class="gallery-item__media">
               <img src="assets/design-royal-vanhoa.webp" alt="Thiết kế Ngày Văn Hóa Việt Nam Royal Lighting" />
             </div>
@@ -786,7 +784,7 @@
             </div>
           </article>
 
-          <article class="gallery-item reveal" data-lightbox="assets/design-hoanggia-bietthu.webp" data-caption="Hoàng Gia Lighting — Ảnh nhật ký lắp đèn biệt thự Quảng Bình kèm thông số sản phẩm.">
+          <article class="gallery-item" data-lightbox="assets/design-hoanggia-bietthu.webp" data-caption="Hoàng Gia Lighting — Ảnh nhật ký lắp đèn biệt thự Quảng Bình kèm thông số sản phẩm.">
             <div class="gallery-item__media">
               <img src="assets/design-hoanggia-bietthu.webp" alt="Nhật ký lắp đèn biệt thự Quảng Bình Hoàng Gia Lighting" />
             </div>
@@ -796,7 +794,7 @@
             </div>
           </article>
 
-          <article class="gallery-item gallery-item--wide reveal" data-lightbox="assets/design-cuoinam-wide.webp" data-caption="Banner ngang chương trình 'Mua 1 Tặng 1 – Nhà sang đón Tết' cho cover Fanpage và Website.">
+          <article class="gallery-item" data-lightbox="assets/design-cuoinam-wide.webp" data-caption="Banner ngang chương trình 'Mua 1 Tặng 1 – Nhà sang đón Tết' cho cover Fanpage và Website.">
             <div class="gallery-item__media">
               <img src="assets/design-cuoinam-wide.webp" alt="Banner chiến dịch Cuối năm sắm đèn" />
             </div>
@@ -806,7 +804,7 @@
             </div>
           </article>
 
-          <article class="gallery-item reveal" data-lightbox="assets/design-khoden-sale.webp" data-caption="Kho Đèn Miền Nam — Ảnh chạy quảng cáo đầu năm, làm nổi bật chính sách miễn phí lắp đặt và giảm đến 60%.">
+          <article class="gallery-item" data-lightbox="assets/design-khoden-sale.webp" data-caption="Kho Đèn Miền Nam — Ảnh chạy quảng cáo đầu năm, làm nổi bật chính sách miễn phí lắp đặt và giảm đến 60%.">
             <div class="gallery-item__media">
               <img src="assets/design-khoden-sale.webp" alt="Thiết kế khuyến mãi Kho Đèn Miền Nam" />
             </div>
@@ -816,7 +814,7 @@
             </div>
           </article>
 
-          <article class="gallery-item reveal" data-lightbox="assets/design-googlemap-qr.webp" data-caption="Thiết kế bảng QR đặt tại showroom, tặng ưu đãi 5% để khuyến khích khách đánh giá trên Google Map.">
+          <article class="gallery-item" data-lightbox="assets/design-googlemap-qr.webp" data-caption="Thiết kế bảng QR đặt tại showroom, tặng ưu đãi 5% để khuyến khích khách đánh giá trên Google Map.">
             <div class="gallery-item__media">
               <img src="assets/design-googlemap-qr.webp" alt="Thiết kế bảng QR đánh giá Google Map" />
             </div>
@@ -826,7 +824,7 @@
             </div>
           </article>
 
-          <article class="gallery-item reveal" data-lightbox="assets/design-cuoinam-promo.webp" data-caption="Ảnh bảng quà tặng kèm theo giá trị đơn hàng đèn bàn cao cấp.">
+          <article class="gallery-item" data-lightbox="assets/design-cuoinam-promo.webp" data-caption="Ảnh bảng quà tặng kèm theo giá trị đơn hàng đèn bàn cao cấp.">
             <div class="gallery-item__media">
               <img src="assets/design-cuoinam-promo.webp" alt="Ấn phẩm quà tặng đèn bàn cao cấp" />
             </div>
@@ -836,7 +834,7 @@
             </div>
           </article>
 
-          <article class="gallery-item reveal" data-lightbox="assets/design-playmore.webp" data-caption="Ảnh bài đăng tương tác Facebook cho chiến dịch sản phẩm tiêu dùng nhanh.">
+          <article class="gallery-item" data-lightbox="assets/design-playmore.webp" data-caption="Ảnh bài đăng tương tác Facebook cho chiến dịch sản phẩm tiêu dùng nhanh.">
             <div class="gallery-item__media">
               <img src="assets/design-playmore.webp" alt="Social Post tương tác Play More" />
             </div>
@@ -846,7 +844,7 @@
             </div>
           </article>
 
-          <article class="gallery-item gallery-item--wide reveal" data-lightbox="assets/design-fnb-tet.webp" data-caption="Banner khuyến mãi dịp Tết nhấn mạnh món ăn và mức giá ưu đãi.">
+          <article class="gallery-item" data-lightbox="assets/design-fnb-tet.webp" data-caption="Banner khuyến mãi dịp Tết nhấn mạnh món ăn và mức giá ưu đãi.">
             <div class="gallery-item__media">
               <img src="assets/design-fnb-tet.webp" alt="Banner Sale Tết" />
             </div>
@@ -856,7 +854,7 @@
             </div>
           </article>
 
-          <article class="gallery-item reveal" data-lightbox="assets/design-edu-art.webp" data-caption="The Legend Art (The Sun Avenue) — Ảnh bài đăng tuyển sinh khóa học mỹ thuật.">
+          <article class="gallery-item" data-lightbox="assets/design-edu-art.webp" data-caption="The Legend Art (The Sun Avenue) — Ảnh bài đăng tuyển sinh khóa học mỹ thuật.">
             <div class="gallery-item__media">
               <img src="assets/design-edu-art.webp" alt="Thiết kế tuyển sinh The Legend Art" />
             </div>
@@ -866,7 +864,7 @@
             </div>
           </article>
 
-          <article class="gallery-item gallery-item--contain reveal" data-lightbox="assets/design-noithat-muse.webp" data-caption="MUSE — Ảnh bài đăng giới thiệu ghế armchair với bố cục cận chất liệu vải và 3 điểm nhấn chi tiết.">
+          <article class="gallery-item" data-lightbox="assets/design-noithat-muse.webp" data-caption="MUSE — Ảnh bài đăng giới thiệu ghế armchair với bố cục cận chất liệu vải và 3 điểm nhấn chi tiết.">
             <div class="gallery-item__media">
               <img src="assets/design-noithat-muse.webp" alt="Thiết kế bài đăng nội thất ghế MUSE" />
             </div>
@@ -876,7 +874,7 @@
             </div>
           </article>
 
-          <article class="gallery-item gallery-item--contain reveal" data-lightbox="assets/design-noithat-phongngu.webp" data-caption="Thiết kế bài đăng tương tác chọn phong cách phòng ngủ 'Không gian nào chuẩn gu bạn?'.">
+          <article class="gallery-item" data-lightbox="assets/design-noithat-phongngu.webp" data-caption="Thiết kế bài đăng tương tác chọn phong cách phòng ngủ 'Không gian nào chuẩn gu bạn?'.">
             <div class="gallery-item__media">
               <img src="assets/design-noithat-phongngu.webp" alt="Thiết kế bài đăng Không gian nào chuẩn gu bạn" />
             </div>
@@ -886,7 +884,7 @@
             </div>
           </article>
 
-          <article class="gallery-item reveal" data-lightbox="assets/design-food-healthy.webp" data-caption="Thiết kế bài đăng 'Ăn sạch – Sống khỏe' giới thiệu thực đơn salad tươi với tông xanh lá nổi bật.">
+          <article class="gallery-item" data-lightbox="assets/design-food-healthy.webp" data-caption="Thiết kế bài đăng 'Ăn sạch – Sống khỏe' giới thiệu thực đơn salad tươi với tông xanh lá nổi bật.">
             <div class="gallery-item__media">
               <img src="assets/design-food-healthy.webp" alt="Thiết kế bài đăng Ăn sạch Sống khỏe" />
             </div>
@@ -1114,6 +1112,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=6"></script>
+  <script src="script.js?v=7"></script>
 </body>
 </html>
