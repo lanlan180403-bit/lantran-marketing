@@ -1571,6 +1571,115 @@ button {
   line-height: 1.25;
 }
 
+/* Landing Page Browser-Window Showcase Card */
+.lp-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+
+.lp-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.lp-card__browser {
+  display: flex;
+  flex-direction: column;
+  background-color: #F4F7F7;
+  border-right: 1px solid var(--border);
+}
+
+.lp-card__chrome {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0.95rem;
+  background-color: #EAF2F2;
+  border-bottom: 1px solid var(--border);
+}
+
+.lp-card__dots {
+  display: inline-flex;
+  gap: 0.32rem;
+}
+
+.lp-card__dots span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: rgba(15, 43, 47, 0.22);
+}
+
+.lp-card__url {
+  font-size: 0.74rem;
+  color: var(--ink-secondary);
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.18rem 0.75rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lp-card__url:hover {
+  color: var(--aqua-deep);
+  border-color: var(--aqua-splash);
+}
+
+.lp-card__screen {
+  display: block;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+.lp-card__screen img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.55s var(--ease);
+}
+
+.lp-card:hover .lp-card__screen img {
+  transform: scale(1.02);
+}
+
+.lp-card__body {
+  padding: 1.85rem 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.lp-card__title {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-top: 0.35rem;
+  line-height: 1.25;
+}
+
+.lp-card__desc {
+  font-size: 0.9rem;
+  color: var(--ink-secondary);
+  margin-top: 0.75rem;
+  line-height: 1.65;
+}
+
+.lp-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 1.45rem;
+}
+
 .gallery-grid {
   column-count: 3;
   column-gap: 1.5rem;
@@ -2247,9 +2356,15 @@ button {
   .solar-row--wide-pair,
   .solar-row--promo-trio,
   .solar-row--trio-eq,
-  .solar-row--pair-eq {
+  .solar-row--pair-eq,
+  .lp-card {
     grid-template-columns: 1fr;
     max-width: 100%;
+  }
+
+  .lp-card__browser {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
   }
 
   .pub-grid,
