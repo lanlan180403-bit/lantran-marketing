@@ -21,17 +21,20 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 2. Design Gallery Category Filter
-  const filterBtns = document.querySelectorAll('.filter-btn');
-  const galleryItems = document.querySelectorAll('.gallery-item');
+  // 2. Design & Publication Purpose Tabs (Section 04)
+  const designTabs = document.querySelectorAll('.design-tab');
+  const designPanels = document.querySelectorAll('.design-panel');
 
-  filterBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const cat = btn.dataset.filter;
-      filterBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
-      galleryItems.forEach((item) => {
-        const match = cat === 'all' || item.dataset.category === cat;
-        item.classList.toggle('is-hidden', !match);
+  designTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.design;
+      designTabs.forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle('is-active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+      designPanels.forEach((panel) => {
+        panel.classList.toggle('is-active', panel.id === `design-panel-${target}`);
       });
     });
   });
