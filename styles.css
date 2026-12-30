@@ -1250,13 +1250,29 @@ button {
   color: var(--aqua-splash);
 }
 
-.design-panel {
-  display: none;
-  animation: fadeSlide 0.4s var(--ease);
+.design-groups {
+  display: flex;
+  flex-direction: column;
 }
 
-.design-panel.is-active {
-  display: block;
+.design-group {
+  animation: fadeSlide 0.35s var(--ease);
+}
+
+.design-group + .design-group {
+  margin-top: 3.75rem;
+  padding-top: 3.25rem;
+  border-top: 1px solid var(--border);
+}
+
+.design-group.is-hidden {
+  display: none;
+}
+
+.design-groups.is-filtered .design-group {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
 }
 
 .design-panel__intro {
@@ -1264,20 +1280,221 @@ button {
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 0.45rem 1rem;
-  margin-bottom: 1.35rem;
+  gap: 0.4rem 1.5rem;
+  margin-bottom: 1.45rem;
 }
 
 .design-panel__intro h3 {
   font-family: var(--font-display);
-  font-size: 1.25rem;
+  font-size: 1.3rem;
   font-weight: 600;
   color: var(--ink);
 }
 
 .design-panel__intro span {
-  font-size: 0.84rem;
+  font-size: 0.85rem;
   color: var(--ink-muted);
+  max-width: 58ch;
+  line-height: 1.5;
+}
+
+/* Facebook-style Multi-Photo Album Card (Knowledge Series) */
+.fb-album-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.fb-album {
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+}
+
+.fb-album__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.95rem 1.15rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.fb-album__author {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.fb-album__avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0F2B2F 0%, #1E5D63 100%);
+  color: #F59E0B;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.95rem;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.fb-album__name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.fb-album__meta {
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+  margin-top: 0.1rem;
+}
+
+.fb-album__badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--aqua-deep);
+  background-color: var(--aqua-mist);
+  padding: 0.25rem 0.68rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.fb-album__caption {
+  padding: 0.75rem 1.15rem 0.85rem;
+  font-size: 0.86rem;
+  color: var(--ink-secondary);
+  line-height: 1.55;
+}
+
+.fb-album__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  background-color: var(--stone);
+  padding: 4px;
+}
+
+.fb-album__tile {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  cursor: zoom-in;
+  background-color: var(--white);
+}
+
+.fb-album__tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s var(--ease);
+}
+
+.fb-album__tile:hover img {
+  transform: scale(1.035);
+}
+
+.fb-album__more {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(10, 26, 29, 0.66);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--white);
+  transition: background-color 0.25s ease;
+}
+
+.fb-album__tile:hover .fb-album__more {
+  background-color: rgba(10, 26, 29, 0.54);
+}
+
+.fb-album__more strong {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.fb-album__more span {
+  font-size: 0.76rem;
+  margin-top: 0.35rem;
+  opacity: 0.92;
+}
+
+.fb-album__info {
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.85rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.fb-album__info h4 {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-top: 0.35rem;
+  line-height: 1.3;
+}
+
+.fb-album__info p {
+  font-size: 0.89rem;
+  color: var(--ink-secondary);
+  margin-top: 0.65rem;
+  line-height: 1.65;
+}
+
+.fb-album__list {
+  list-style: none;
+  margin-top: 1.1rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.fb-album__list li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  font-size: 0.84rem;
+  color: var(--ink);
+  cursor: pointer;
+  padding: 0.35rem 0.55rem;
+  margin: 0 -0.55rem;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.fb-album__list li:hover {
+  background-color: var(--aqua-pale);
+  color: var(--aqua-deep);
+}
+
+.fb-album__list span {
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--aqua-deep);
+  flex-shrink: 0;
+}
+
+.fb-album__actions {
+  margin-top: 1.4rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--border);
 }
 
 .solar-showcase {
@@ -1330,6 +1547,100 @@ button {
 
 .solar-row .gallery-item__footer {
   margin-top: auto;
+}
+
+.proposal-block {
+  margin-top: 2.25rem;
+  padding-top: 2rem;
+  border-top: 1px dashed var(--border);
+}
+
+.proposal-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.proposal-header h4 {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.proposal-header span {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.proposal-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.proposal-card {
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  cursor: zoom-in;
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+  display: flex;
+  flex-direction: column;
+}
+
+.proposal-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.proposal-card__media {
+  aspect-ratio: 3 / 2;
+  background-color: #060606;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.proposal-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.55s var(--ease);
+}
+
+.proposal-card:hover .proposal-card__media img {
+  transform: scale(1.03);
+}
+
+.proposal-card__meta {
+  padding: 0.85rem 1.05rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+.proposal-card__title {
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.proposal-card__page {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--aqua-deep);
+  background-color: var(--aqua-mist);
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  white-space: nowrap;
 }
 
 .showroom-feature {
@@ -1942,6 +2253,53 @@ button {
   color: var(--aqua-darker);
 }
 
+.lightbox__nav {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.14);
+  color: var(--white);
+  font-size: 1.5rem;
+  display: grid;
+  place-items: center;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  z-index: 310;
+}
+
+.lightbox__nav:hover {
+  background-color: var(--aqua-splash);
+  color: var(--aqua-darker);
+}
+
+.lightbox__nav--prev {
+  left: 1.25rem;
+}
+
+.lightbox__nav--next {
+  right: 1.25rem;
+}
+
+.lightbox__nav[hidden] {
+  display: none;
+}
+
+.lightbox__counter {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--aqua-splash);
+  background-color: rgba(255, 255, 255, 0.1);
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+}
+
+.lightbox__counter[hidden] {
+  display: none;
+}
+
 /* Reveal Animation */
 .reveal {
   opacity: 0;
@@ -2000,12 +2358,14 @@ button {
   .solar-row--promo-trio,
   .solar-row--trio-eq,
   .solar-row--pair-eq,
+  .fb-album-wrap,
   .showroom-feature {
     grid-template-columns: 1fr;
     max-width: 100%;
   }
 
-  .pub-grid {
+  .pub-grid,
+  .proposal-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -2032,7 +2392,8 @@ button {
     column-count: 1;
   }
 
-  .phone-grid {
+  .phone-grid,
+  .proposal-grid {
     grid-template-columns: 1fr;
   }
 

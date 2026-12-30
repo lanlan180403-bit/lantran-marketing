@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=11" />
+  <link rel="stylesheet" href="styles.css?v=12" />
 </head>
 <body>
 
@@ -688,8 +688,11 @@
           </div>
         </div>
 
-        <div class="design-tabs reveal" role="tablist" aria-label="Chọn nhóm thiết kế theo mục đích">
-          <button class="design-tab is-active" role="tab" aria-selected="true" data-design="tech" id="tabDesignTech">
+        <div class="design-tabs reveal" role="tablist" aria-label="Lọc nhóm thiết kế theo mục đích">
+          <button class="design-tab is-active" role="tab" aria-selected="true" data-design="all" id="tabDesignAll">
+            Tất cả (32)
+          </button>
+          <button class="design-tab" role="tab" aria-selected="false" data-design="tech" id="tabDesignTech">
             Giới thiệu kỹ thuật &amp; Sản phẩm
           </button>
           <button class="design-tab" role="tab" aria-selected="false" data-design="promo" id="tabDesignPromo">
@@ -703,297 +706,452 @@
           </button>
         </div>
 
-        <!-- TAB 1: TECHNICAL & PRODUCT SOLUTIONS -->
-        <div class="design-panel is-active" id="design-panel-tech" role="tabpanel" aria-labelledby="tabDesignTech">
-          <div class="design-panel__intro">
-            <h3>Giới thiệu kỹ thuật, giải pháp &amp; sản phẩm</h3>
-            <span>Trình bày rõ thông số, lợi ích và cấu tạo sản phẩm (Điện mặt trời Solar, công trình &amp; nội thất)</span>
+        <div class="design-groups" id="designGroups">
+          <!-- GROUP 1: TECHNICAL & PRODUCT SOLUTIONS -->
+          <div class="design-group" data-group="tech" id="design-group-tech">
+            <div class="design-panel__intro">
+              <h3>Giới thiệu kỹ thuật, giải pháp &amp; sản phẩm</h3>
+              <span>Trình bày rõ thông số, bài toán đầu tư và kiến thức chuyên môn cho dự án kỹ thuật B2B, Solar &amp; sản phẩm thực tế</span>
+            </div>
+
+            <div class="solar-showcase" id="solarGallery">
+              <div class="solar-row solar-row--top">
+                <article class="gallery-item" data-lightbox="assets/design-solar-sosanh.webp" data-caption="Dự án ngành Điện Mặt Trời — Banner so sánh hiệu quả đầu tư giữa đèn đường năng lượng mặt trời và đèn điện lưới.">
+                  <div class="gallery-item__media">
+                    <img src="assets/design-solar-sosanh.webp" alt="Banner so sánh Đèn Đường Mặt Trời hay Đèn Điện Lưới" />
+                  </div>
+                  <div class="gallery-item__footer">
+                    <span class="gallery-item__title">Solar · So Sánh Đèn Mặt Trời &amp; Điện Lưới</span>
+                    <span class="gallery-item__cat">Giải pháp Solar</span>
+                  </div>
+                </article>
+
+                <article class="gallery-item" data-lightbox="assets/design-solar-denduong.webp" data-caption="Dự án ngành Điện Mặt Trời — Thiết kế giới thiệu đèn đường năng lượng mặt trời: nguồn điện tái tạo, pin Lithium, chống nước IP65 và thi công nhanh gọn.">
+                  <div class="gallery-item__media">
+                    <img src="assets/design-solar-denduong.webp" alt="Banner Đèn Đường Năng Lượng Mặt Trời" />
+                  </div>
+                  <div class="gallery-item__footer">
+                    <span class="gallery-item__title">Solar · Đèn Đường Năng Lượng Mặt Trời</span>
+                    <span class="gallery-item__cat">Thông số kỹ thuật</span>
+                  </div>
+                </article>
+              </div>
+
+              <div class="solar-row solar-row--bottom">
+                <article class="gallery-item" data-lightbox="assets/design-solar-mainha.webp" data-caption="Dự án ngành Điện Mặt Trời — Thiết kế tư vấn lắp đặt điện mặt trời áp mái hộ gia đình: nguồn điện sạch xanh, tiết kiệm dài lâu, đầu tư bền vững.">
+                  <div class="gallery-item__media">
+                    <img src="assets/design-solar-mainha.webp" alt="Banner Mái Nhà Sinh Lời Tiền Điện Nhẹ Gánh" />
+                  </div>
+                  <div class="gallery-item__footer">
+                    <span class="gallery-item__title">Solar · Mái Nhà Sinh Lời</span>
+                    <span class="gallery-item__cat">Điện áp mái</span>
+                  </div>
+                </article>
+
+                <article class="gallery-item" data-lightbox="assets/design-solar-pintamroi.webp" data-caption="Dự án ngành Điện Mặt Trời — Thiết kế giới thiệu kỹ thuật đèn năng lượng mặt trời pin tấm rời cho đường phố và khuôn viên ngoài trời.">
+                  <div class="gallery-item__media">
+                    <img src="assets/design-solar-pintamroi.webp" alt="Banner Đèn Năng Lượng Mặt Trời Pin Tấm Rời" />
+                  </div>
+                  <div class="gallery-item__footer">
+                    <span class="gallery-item__title">Solar · Đèn Năng Lượng Pin Tấm Rời</span>
+                    <span class="gallery-item__cat">Cấu tạo kỹ thuật</span>
+                  </div>
+                </article>
+
+                <article class="gallery-item" data-lightbox="assets/design-solar-congtrinh.webp" data-caption="Dự án ngành Điện Mặt Trời — Thiết kế giới thiệu giải pháp thi công đồng bộ cho hộ gia đình, khu công nghiệp, tòa nhà văn phòng và nhà máy.">
+                  <div class="gallery-item__media">
+                    <img src="assets/design-solar-congtrinh.webp" alt="Banner Năng Lượng Mặt Trời Cho Mọi Công Trình" />
+                  </div>
+                  <div class="gallery-item__footer">
+                    <span class="gallery-item__title">Solar · Điện Mặt Trời Mọi Công Trình</span>
+                    <span class="gallery-item__cat">Dự án B2B &amp; B2C</span>
+                  </div>
+                </article>
+              </div>
+
+              <!-- 2 Wide B2B SOHOBI Lighting Solution Banners -->
+              <div class="solar-row solar-row--wide-pair">
+                <article class="gallery-item" data-lightbox="assets/design-sohobi-anhsang.webp" data-caption="SOHOBI Lighting — Banner Website giới thiệu giải pháp chiếu sáng LED toàn diện cho công trình, nhà kho, nhà xưởng và kiến trúc (IP66, IK08, SUS).">
+                  <div class="gallery-item__media">
+                    <img src="assets/design-sohobi-anhsang.webp" alt="SOHOBI Lighting — Giải pháp ánh sáng toàn diện" />
+                  </div>
+                  <div class="gallery-item__footer">
+                    <span class="gallery-item__title">SOHOBI · Giải Pháp Ánh Sáng Toàn Diện</span>
+                    <span class="gallery-item__cat">Banner Website B2B</span>
+                  </div>
+                </article>
+
+                <article class="gallery-item" data-lightbox="assets/design-sohobi-thethao.webp" data-caption="SOHOBI Lighting — Banner Website giải pháp chiếu sáng sân thể thao kèm sơ đồ mô phỏng phân bổ ánh sáng.">
+                  <div class="gallery-item__media">
+                    <img src="assets/design-sohobi-thethao.webp" alt="SOHOBI Lighting — Giải pháp chiếu sáng sân thể thao" />
+                  </div>
+                  <div class="gallery-item__footer">
+                    <span class="gallery-item__title">SOHOBI · Chiếu Sáng Sân Thể Thao</span>
+                    <span class="gallery-item__cat">Banner Website B2B</span>
+                  </div>
+                </article>
+              </div>
+
+              <!-- Facebook-Style Knowledge Album (6 Slides) -->
+              <div class="fb-album-wrap">
+                <article class="fb-album" aria-label="Album bài đăng kiến thức chuyên môn trên Facebook — SOHOBI Lighting">
+                  <div class="fb-album__header">
+                    <div class="fb-album__author">
+                      <span class="fb-album__avatar" aria-hidden="true">S</span>
+                      <div>
+                        <div class="fb-album__name">SOHOBI Lighting</div>
+                        <div class="fb-album__meta">Album kiến thức chuyên môn · 6 ảnh</div>
+                      </div>
+                    </div>
+                    <span class="fb-album__badge">Album Facebook</span>
+                  </div>
+                  <p class="fb-album__caption">
+                    <strong>Công suất &amp; góc chiếu chuẩn cho đèn pha chiếu sáng ngoài trời</strong> — chuỗi bài chia sẻ kỹ thuật B2B tham chiếu TCVN 7114-3 · EN 12464-2 · IES.
+                  </p>
+                  <div class="fb-album__grid">
+                    <div class="fb-album__tile" data-album="sohobi-knowledge" data-album-index="0">
+                      <img src="assets/album-sohobi-1.webp" alt="SOHOBI Album Slide 1 — Công suất & góc chiếu chuẩn đèn pha ngoài trời" />
+                    </div>
+                    <div class="fb-album__tile" data-album="sohobi-knowledge" data-album-index="1">
+                      <img src="assets/album-sohobi-2.webp" alt="SOHOBI Album Slide 2 — Bảng xác định công suất theo chiều cao lắp" />
+                    </div>
+                    <div class="fb-album__tile" data-album="sohobi-knowledge" data-album-index="2">
+                      <img src="assets/album-sohobi-3.webp" alt="SOHOBI Album Slide 3 — Tiêu chuẩn độ rọi Lux từng khu vực" />
+                    </div>
+                    <div class="fb-album__tile" data-album="sohobi-knowledge" data-album-index="3">
+                      <img src="assets/album-sohobi-4.webp" alt="SOHOBI Album Slide 4 — Chọn góc chiếu đèn pha" />
+                      <div class="fb-album__more" aria-label="Xem thêm 2 ảnh trong album">
+                        <strong>+2</strong>
+                        <span>Xem cả 6 ảnh</span>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+                <div class="fb-album__info">
+                  <div>
+                    <span class="proof-card__tag">Cụm bài kiến thức chuyên môn · Dạng Album Facebook</span>
+                    <h4>Trực quan hóa thông số kỹ thuật thành chuỗi 6 ảnh dễ lưu &amp; dễ chia sẻ</h4>
+                    <p>
+                      Thay vì viết một bài dài nhiều chữ khó đọc, mình chuyển hóa tài liệu kỹ thuật chiếu sáng công nghiệp thành cụm album 6 slide đồng bộ nhận diện để khách B2B, nhà thầu và kỹ sư xem nhanh ngay trên Newsfeed.
+                    </p>
+                    <ul class="fb-album__list">
+                      <li data-album="sohobi-knowledge" data-album-index="0"><span>01</span> Ảnh bìa: Công suất &amp; góc chiếu chuẩn đèn pha ngoài trời</li>
+                      <li data-album="sohobi-knowledge" data-album-index="1"><span>02</span> Bảng tra cứu chiều cao lắp (4–12m) &amp; công suất (50–300W)</li>
+                      <li data-album="sohobi-knowledge" data-album-index="2"><span>03</span> Tiêu chuẩn độ rọi Lux cho từng khu vực (TCVN · EN · IES)</li>
+                      <li data-album="sohobi-knowledge" data-album-index="3"><span>04</span> Cách chọn góc chiếu 30°–60° vs 90°–120°</li>
+                      <li data-album="sohobi-knowledge" data-album-index="4"><span>05</span> Cách kết hợp công suất &amp; góc chiếu tối ưu điện năng</li>
+                      <li data-album="sohobi-knowledge" data-album-index="5"><span>06</span> 3 lỗi kỹ thuật phổ biến cần tránh khi chọn đèn</li>
+                    </ul>
+                  </div>
+                  <div class="fb-album__actions">
+                    <button type="button" class="btn btn--outline btn--sm" data-album="sohobi-knowledge" data-album-index="0">
+                      Mở xem đủ 6 ảnh trong album →
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="solar-row solar-row--pair">
+                <article class="gallery-item" data-lightbox="assets/design-hoanggia-bietthu.webp" data-caption="Hoàng Gia Lighting — Ảnh nhật ký lắp đèn biệt thự Quảng Bình kèm thông số sản phẩm.">
+                  <div class="gallery-item__media">
+                    <img src="assets/design-hoanggia-bietthu.webp" alt="Nhật ký lắp đèn biệt thự Quảng Bình Hoàng Gia Lighting" />
+                  </div>
+                  <div class="gallery-item__footer">
+                    <span class="gallery-item__title">Hoàng Gia · Công trình Biệt thự</span>
+                    <span class="gallery-item__cat">Ảnh dự án</span>
+                  </div>
+                </article>
+
+                <article class="gallery-item" data-lightbox="assets/design-noithat-muse.webp" data-caption="MUSE — Ảnh bài đăng giới thiệu ghế armchair với bố cục cận chất liệu vải và 3 điểm nhấn chi tiết.">
+                  <div class="gallery-item__media">
+                    <img src="assets/design-noithat-muse.webp" alt="Thiết kế bài đăng nội thất ghế MUSE" />
+                  </div>
+                  <div class="gallery-item__footer">
+                    <span class="gallery-item__title">MUSE · Chi tiết sản phẩm nội thất</span>
+                    <span class="gallery-item__cat">Cận chất liệu</span>
+                  </div>
+                </article>
+              </div>
+            </div>
           </div>
 
-          <div class="solar-showcase" id="solarGallery">
-            <div class="solar-row solar-row--top">
-              <article class="gallery-item" data-lightbox="assets/design-solar-sosanh.webp" data-caption="Dự án ngành Điện Mặt Trời — Banner so sánh hiệu quả đầu tư giữa đèn đường năng lượng mặt trời và đèn điện lưới.">
-                <div class="gallery-item__media">
-                  <img src="assets/design-solar-sosanh.webp" alt="Banner so sánh Đèn Đường Mặt Trời hay Đèn Điện Lưới" />
+          <!-- GROUP 2: PROMOTION & ADS BANNERS -->
+          <div class="design-group" data-group="promo" id="design-group-promo">
+            <div class="design-panel__intro">
+              <h3>Khuyến mãi &amp; Ads</h3>
+              <span>Nhấn thẳng ưu đãi, chính sách bán hàng và lời kêu gọi hành động cho cover, website và quảng cáo chuyển đổi</span>
+            </div>
+
+            <div class="solar-showcase">
+              <div class="solar-row solar-row--wide-pair">
+                <article class="gallery-item" data-lightbox="assets/design-cuoinam-wide.webp" data-caption="Banner ngang chương trình 'Mua 1 Tặng 1 – Nhà sang đón Tết' cho cover Fanpage và Website.">
+                  <div class="gallery-item__media">
+                    <img src="assets/design-cuoinam-wide.webp" alt="Banner chiến dịch Cuối năm sắm đèn" />
+                  </div>
+                  <div class="gallery-item__footer">
+                    <span class="gallery-item__title">Cover Chiến Dịch · Cuối Năm Sắm Đèn</span>
+                    <span class="gallery-item__cat">Cover / Banner</span>
+                  </div>
+                </article>
+
+                <article class="gallery-item" data-lightbox="assets/design-fnb-tet.webp" data-caption="Banner khuyến mãi dịp Tết nhấn mạnh món ăn và mức giá ưu đãi.">
+                  <div class="gallery-item__media">
+                    <img src="assets/design-fnb-tet.webp" alt="Banner Sale Tết" />
+                  </div>
+                  <div class="gallery-item__footer">
+                    <span class="gallery-item__title">Banner Khuyến Mãi Dịp Tết</span>
+                    <span class="gallery-item__cat">Banner Sale</span>
+                  </div>
+                </article>
+              </div>
+
+              <div class="solar-row solar-row--promo-trio">
+                <article class="gallery-item" data-lightbox="assets/design-khoden-sale.webp" data-caption="Kho Đèn Miền Nam — Ảnh chạy quảng cáo đầu năm, làm nổi bật chính sách miễn phí lắp đặt và giảm đến 60%.">
+                  <div class="gallery-item__media">
+                    <img src="assets/design-khoden-sale.webp" alt="Thiết kế khuyến mãi Kho Đèn Miền Nam" />
+                  </div>
+                  <div class="gallery-item__footer">
+                    <span class="gallery-item__title">Kho Đèn Miền Nam · Siêu Sale</span>
+                    <span class="gallery-item__cat">Ảnh Ads</span>
+                  </div>
+                </article>
+
+                <article class="gallery-item" data-lightbox="assets/design-cuoinam-promo.webp" data-caption="Ảnh bảng quà tặng kèm theo giá trị đơn hàng đèn bàn cao cấp.">
+                  <div class="gallery-item__media">
+                    <img src="assets/design-cuoinam-promo.webp" alt="Ấn phẩm quà tặng đèn bàn cao cấp" />
+                  </div>
+                  <div class="gallery-item__footer">
+                    <span class="gallery-item__title">Promo Quà Tặng · Đèn Bàn</span>
+                    <span class="gallery-item__cat">Ưu đãi đơn hàng</span>
+                  </div>
+                </article>
+
+                <article class="gallery-item" data-lightbox="assets/design-royal-2010.webp" data-caption="Royal Lighting — Ảnh bài đăng dịp 20/10 kèm ưu đãi 5%.">
+                  <div class="gallery-item__media">
+                    <img src="assets/design-royal-2010.webp" alt="Thiết kế chiến dịch 20/10 Royal Lighting" />
+                  </div>
+                  <div class="gallery-item__footer">
+                    <span class="gallery-item__title">Royal Lighting · Chiến dịch 20/10</span>
+                    <span class="gallery-item__cat">Banner Dịp Lễ</span>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+
+          <!-- GROUP 3: SOCIAL ENGAGEMENT & BRAND AWARENESS -->
+          <div class="design-group" data-group="social" id="design-group-social">
+            <div class="design-panel__intro">
+              <h3>Social tương tác &amp; nhận diện</h3>
+              <span>Giữ nhịp đăng đều cho Fanpage &amp; Instagram qua nhiều ngành hàng (tiêu dùng nhanh, giáo dục, F&amp;B, nội thất)</span>
+            </div>
+
+            <div class="solar-showcase">
+              <div class="solar-row solar-row--trio-eq">
+                <article class="gallery-item" data-lightbox="assets/design-playmore.webp" data-caption="Ảnh bài đăng tương tác Facebook cho chiến dịch sản phẩm tiêu dùng nhanh.">
+                  <div class="gallery-item__media">
+                    <img src="assets/design-playmore.webp" alt="Social Post tương tác Play More" />
+                  </div>
+                  <div class="gallery-item__footer">
+                    <span class="gallery-item__title">Play More · Bài đăng tương tác</span>
+                    <span class="gallery-item__cat">Tiêu dùng nhanh</span>
+                  </div>
+                </article>
+
+                <article class="gallery-item" data-lightbox="assets/design-edu-art.webp" data-caption="The Legend Art (The Sun Avenue) — Ảnh bài đăng tuyển sinh khóa học mỹ thuật.">
+                  <div class="gallery-item__media">
+                    <img src="assets/design-edu-art.webp" alt="Thiết kế tuyển sinh The Legend Art" />
+                  </div>
+                  <div class="gallery-item__footer">
+                    <span class="gallery-item__title">The Legend Art · Tuyển sinh</span>
+                    <span class="gallery-item__cat">Giáo dục</span>
+                  </div>
+                </article>
+
+                <article class="gallery-item" data-lightbox="assets/design-food-healthy.webp" data-caption="Thiết kế bài đăng 'Ăn sạch – Sống khỏe' giới thiệu thực đơn salad tươi với tông xanh lá nổi bật.">
+                  <div class="gallery-item__media">
+                    <img src="assets/design-food-healthy.webp" alt="Thiết kế bài đăng Ăn sạch Sống khỏe" />
+                  </div>
+                  <div class="gallery-item__footer">
+                    <span class="gallery-item__title">Ăn sạch · Sống khỏe</span>
+                    <span class="gallery-item__cat">F&amp;B</span>
+                  </div>
+                </article>
+              </div>
+
+              <div class="solar-row solar-row--pair-eq">
+                <article class="gallery-item" data-lightbox="assets/design-noithat-phongngu.webp" data-caption="Thiết kế bài đăng tương tác chọn phong cách phòng ngủ 'Không gian nào chuẩn gu bạn?'.">
+                  <div class="gallery-item__media">
+                    <img src="assets/design-noithat-phongngu.webp" alt="Thiết kế bài đăng Không gian nào chuẩn gu bạn" />
+                  </div>
+                  <div class="gallery-item__footer">
+                    <span class="gallery-item__title">Không gian chuẩn gu bạn</span>
+                    <span class="gallery-item__cat">Mini-game / Tương tác</span>
+                  </div>
+                </article>
+
+                <article class="gallery-item" data-lightbox="assets/design-royal-vanhoa.webp" data-caption="Royal Lighting — Ảnh chúc mừng Ngày Văn Hóa Việt Nam 24/11.">
+                  <div class="gallery-item__media">
+                    <img src="assets/design-royal-vanhoa.webp" alt="Thiết kế Ngày Văn Hóa Việt Nam Royal Lighting" />
+                  </div>
+                  <div class="gallery-item__footer">
+                    <span class="gallery-item__title">Royal Lighting · Ngày Văn Hóa VN</span>
+                    <span class="gallery-item__cat">Nhận diện dịp lễ</span>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+
+          <!-- GROUP 4: PRINT COLLATERAL, CATALOGUE, PROFILE & PROPOSAL PDF -->
+          <div class="design-group" data-group="print" id="design-group-print">
+            <div class="design-panel__intro">
+              <h3>Ấn phẩm &amp; PDF (Catalogue · Profile · Proposal)</h3>
+              <span>Dàn trang tài liệu bán hàng gửi khách dự án B2B, hồ sơ đề xuất phương án chiếu sáng và ấn phẩm tại showroom</span>
+            </div>
+
+            <div class="pub-grid">
+              <article class="pub-card" data-lightbox="assets/profile-hoanggia-cover.webp" data-caption="Hoàng Gia Lighting — Bìa Hồ sơ năng lực (Company Profile 2025, 36 trang).">
+                <div class="pub-card__media">
+                  <img src="assets/profile-hoanggia-cover.webp" alt="Bìa Company Profile Hoàng Gia Lighting 2025" />
                 </div>
-                <div class="gallery-item__footer">
-                  <span class="gallery-item__title">Solar · So Sánh Đèn Mặt Trời &amp; Điện Lưới</span>
-                  <span class="gallery-item__cat">Giải pháp Solar</span>
+                <div class="pub-card__meta">
+                  <div class="pub-card__brand">Hoàng Gia Lighting</div>
+                  <div class="pub-card__title">Bìa Hồ sơ năng lực 2025</div>
                 </div>
               </article>
 
-              <article class="gallery-item" data-lightbox="assets/design-solar-denduong.webp" data-caption="Dự án ngành Điện Mặt Trời — Thiết kế giới thiệu đèn đường năng lượng mặt trời: nguồn điện tái tạo, pin Lithium, chống nước IP65 và thi công nhanh gọn.">
-                <div class="gallery-item__media">
-                  <img src="assets/design-solar-denduong.webp" alt="Banner Đèn Đường Năng Lượng Mặt Trời" />
+              <article class="pub-card" data-lightbox="assets/profile-hoanggia-achievements.webp" data-caption="Hoàng Gia Lighting — Trang Thành tích nổi bật (trang 7) trong Hồ sơ năng lực 2025.">
+                <div class="pub-card__media">
+                  <img src="assets/profile-hoanggia-achievements.webp" alt="Trang Thành tích nổi bật trong Profile Hoàng Gia Lighting" />
                 </div>
-                <div class="gallery-item__footer">
-                  <span class="gallery-item__title">Solar · Đèn Đường Năng Lượng Mặt Trời</span>
-                  <span class="gallery-item__cat">Thông số kỹ thuật</span>
+                <div class="pub-card__meta">
+                  <div class="pub-card__brand">Hoàng Gia Lighting</div>
+                  <div class="pub-card__title">Trang Thành tích nổi bật</div>
+                </div>
+              </article>
+
+              <article class="pub-card" data-lightbox="assets/profile-hoanggia-clients.webp" data-caption="Hoàng Gia Lighting — Trang Khách hàng tiêu biểu và hình ảnh showroom trong Hồ sơ năng lực 2025.">
+                <div class="pub-card__media">
+                  <img src="assets/profile-hoanggia-clients.webp" alt="Trang Khách hàng tiêu biểu trong Profile Hoàng Gia Lighting" />
+                </div>
+                <div class="pub-card__meta">
+                  <div class="pub-card__brand">Hoàng Gia Lighting</div>
+                  <div class="pub-card__title">Trang Khách hàng tiêu biểu</div>
+                </div>
+              </article>
+
+              <article class="pub-card" data-lightbox="assets/catalogue-sohobi-cover.webp" data-caption="SOHOBI Lighting — Bìa Catalogue 2026 (33 trang) giới thiệu giải pháp đèn pha LED ngoài trời.">
+                <div class="pub-card__media">
+                  <img src="assets/catalogue-sohobi-cover.webp" alt="Bìa Catalogue SOHOBI Lighting 2026" />
+                </div>
+                <div class="pub-card__meta">
+                  <div class="pub-card__brand">SOHOBI Lighting</div>
+                  <div class="pub-card__title">Bìa Catalogue 2026</div>
+                </div>
+              </article>
+
+              <article class="pub-card" data-lightbox="assets/catalogue-sohobi-inside.webp" data-caption="SOHOBI Lighting — Trang giới thiệu giải pháp chiếu sáng kho xưởng &amp; hạ tầng trong Catalogue 2026.">
+                <div class="pub-card__media">
+                  <img src="assets/catalogue-sohobi-inside.webp" alt="Trang giới thiệu trong Catalogue SOHOBI Lighting" />
+                </div>
+                <div class="pub-card__meta">
+                  <div class="pub-card__brand">SOHOBI Lighting</div>
+                  <div class="pub-card__title">Trang Giải pháp chiếu sáng</div>
                 </div>
               </article>
             </div>
 
-            <div class="solar-row solar-row--bottom">
-              <article class="gallery-item" data-lightbox="assets/design-solar-mainha.webp" data-caption="Dự án ngành Điện Mặt Trời — Thiết kế tư vấn lắp đặt điện mặt trời áp mái hộ gia đình: nguồn điện sạch xanh, tiết kiệm dài lâu, đầu tư bền vững.">
-                <div class="gallery-item__media">
-                  <img src="assets/design-solar-mainha.webp" alt="Banner Mái Nhà Sinh Lời Tiền Điện Nhẹ Gánh" />
-                </div>
-                <div class="gallery-item__footer">
-                  <span class="gallery-item__title">Solar · Mái Nhà Sinh Lời</span>
-                  <span class="gallery-item__cat">Điện áp mái</span>
-                </div>
-              </article>
+            <!-- Lighting Design Proposal (6 Selected Spreads) -->
+            <div class="proposal-block">
+              <div class="proposal-header">
+                <h4>Lighting Design Proposal — Phú Cường Palace × Hoàng Gia Lighting</h4>
+                <span>Một số trang tiêu biểu trong hồ sơ đề xuất phương án chiếu sáng (Bấm bất kỳ trang nào để lật xem)</span>
+              </div>
 
-              <article class="gallery-item" data-lightbox="assets/design-solar-pintamroi.webp" data-caption="Dự án ngành Điện Mặt Trời — Thiết kế giới thiệu kỹ thuật đèn năng lượng mặt trời pin tấm rời cho đường phố và khuôn viên ngoài trời.">
-                <div class="gallery-item__media">
-                  <img src="assets/design-solar-pintamroi.webp" alt="Banner Đèn Năng Lượng Mặt Trời Pin Tấm Rời" />
-                </div>
-                <div class="gallery-item__footer">
-                  <span class="gallery-item__title">Solar · Đèn Năng Lượng Pin Tấm Rời</span>
-                  <span class="gallery-item__cat">Cấu tạo kỹ thuật</span>
-                </div>
-              </article>
+              <div class="proposal-grid">
+                <article class="proposal-card" data-album="lighting-proposal" data-album-index="0">
+                  <div class="proposal-card__media">
+                    <img src="assets/proposal-lighting-1.webp" alt="Bìa Lighting Design Proposal Phú Cường Palace x Hoàng Gia Lighting" />
+                  </div>
+                  <div class="proposal-card__meta">
+                    <span class="proposal-card__title">Bìa Lighting Design Proposal</span>
+                    <span class="proposal-card__page">Trang 01</span>
+                  </div>
+                </article>
 
-              <article class="gallery-item" data-lightbox="assets/design-solar-congtrinh.webp" data-caption="Dự án ngành Điện Mặt Trời — Thiết kế giới thiệu giải pháp thi công đồng bộ cho hộ gia đình, khu công nghiệp, tòa nhà văn phòng và nhà máy.">
-                <div class="gallery-item__media">
-                  <img src="assets/design-solar-congtrinh.webp" alt="Banner Năng Lượng Mặt Trời Cho Mọi Công Trình" />
-                </div>
-                <div class="gallery-item__footer">
-                  <span class="gallery-item__title">Solar · Điện Mặt Trời Mọi Công Trình</span>
-                  <span class="gallery-item__cat">Dự án B2B &amp; B2C</span>
-                </div>
-              </article>
+                <article class="proposal-card" data-album="lighting-proposal" data-album-index="1">
+                  <div class="proposal-card__media">
+                    <img src="assets/proposal-lighting-5.webp" alt="Trang 05 — Vật liệu hoàn thiện Lighting Design Proposal" />
+                  </div>
+                  <div class="proposal-card__meta">
+                    <span class="proposal-card__title">Vật liệu hoàn thiện &amp; nguồn sáng</span>
+                    <span class="proposal-card__page">Trang 05</span>
+                  </div>
+                </article>
+
+                <article class="proposal-card" data-album="lighting-proposal" data-album-index="2">
+                  <div class="proposal-card__media">
+                    <img src="assets/proposal-lighting-7.webp" alt="Trang 07 — Sảnh chờ tầng 1 Đèn đứng" />
+                  </div>
+                  <div class="proposal-card__meta">
+                    <span class="proposal-card__title">Sảnh chờ tầng 1 · Đèn đứng</span>
+                    <span class="proposal-card__page">Trang 07</span>
+                  </div>
+                </article>
+
+                <article class="proposal-card" data-album="lighting-proposal" data-album-index="3">
+                  <div class="proposal-card__media">
+                    <img src="assets/proposal-lighting-9.webp" alt="Trang 09 — Sảnh chờ tầng 1 & 2 Đèn vách Resin" />
+                  </div>
+                  <div class="proposal-card__meta">
+                    <span class="proposal-card__title">Sảnh chờ tầng 1 &amp; 2 · Đèn vách Resin</span>
+                    <span class="proposal-card__page">Trang 09</span>
+                  </div>
+                </article>
+
+                <article class="proposal-card" data-album="lighting-proposal" data-album-index="4">
+                  <div class="proposal-card__media">
+                    <img src="assets/proposal-lighting-11.webp" alt="Trang 11 — Sảnh chờ tầng 1 Đèn thả" />
+                  </div>
+                  <div class="proposal-card__meta">
+                    <span class="proposal-card__title">Sảnh chờ tầng 1 · Đèn thả</span>
+                    <span class="proposal-card__page">Trang 11</span>
+                  </div>
+                </article>
+
+                <article class="proposal-card" data-album="lighting-proposal" data-album-index="5">
+                  <div class="proposal-card__media">
+                    <img src="assets/proposal-lighting-18.webp" alt="Trang 18 — Đèn vách sảnh tiệc tầng 2" />
+                  </div>
+                  <div class="proposal-card__meta">
+                    <span class="proposal-card__title">Sảnh tiệc tầng 2 · Đèn vách SL 14</span>
+                    <span class="proposal-card__page">Trang 18</span>
+                  </div>
+                </article>
+              </div>
             </div>
 
-            <div class="solar-row solar-row--pair">
-              <article class="gallery-item" data-lightbox="assets/design-hoanggia-bietthu.webp" data-caption="Hoàng Gia Lighting — Ảnh nhật ký lắp đèn biệt thự Quảng Bình kèm thông số sản phẩm.">
+            <div class="showroom-feature">
+              <article class="gallery-item" data-lightbox="assets/design-googlemap-qr.webp" data-caption="Thiết kế bảng QR đặt tại showroom, tặng ưu đãi 5% để khuyến khích khách đánh giá trên Google Map.">
                 <div class="gallery-item__media">
-                  <img src="assets/design-hoanggia-bietthu.webp" alt="Nhật ký lắp đèn biệt thự Quảng Bình Hoàng Gia Lighting" />
+                  <img src="assets/design-googlemap-qr.webp" alt="Thiết kế bảng QR đánh giá Google Map" />
                 </div>
                 <div class="gallery-item__footer">
-                  <span class="gallery-item__title">Hoàng Gia · Công trình Biệt thự</span>
-                  <span class="gallery-item__cat">Ảnh dự án</span>
+                  <span class="gallery-item__title">Bảng QR Đánh Giá Google Map</span>
+                  <span class="gallery-item__cat">Ấn phẩm showroom</span>
                 </div>
               </article>
 
-              <article class="gallery-item" data-lightbox="assets/design-noithat-muse.webp" data-caption="MUSE — Ảnh bài đăng giới thiệu ghế armchair với bố cục cận chất liệu vải và 3 điểm nhấn chi tiết.">
-                <div class="gallery-item__media">
-                  <img src="assets/design-noithat-muse.webp" alt="Thiết kế bài đăng nội thất ghế MUSE" />
-                </div>
-                <div class="gallery-item__footer">
-                  <span class="gallery-item__title">MUSE · Chi tiết sản phẩm nội thất</span>
-                  <span class="gallery-item__cat">Cận chất liệu</span>
-                </div>
-              </article>
-            </div>
-          </div>
-        </div>
-
-        <!-- TAB 2: PROMOTION & ADS BANNERS -->
-        <div class="design-panel" id="design-panel-promo" role="tabpanel" aria-labelledby="tabDesignPromo">
-          <div class="design-panel__intro">
-            <h3>Banner khuyến mãi &amp; chạy Facebook Ads</h3>
-            <span>Nhấn thẳng ưu đãi, chính sách và lời kêu gọi hành động cho cover, website và quảng cáo</span>
-          </div>
-
-          <div class="solar-showcase">
-            <div class="solar-row solar-row--wide-pair">
-              <article class="gallery-item" data-lightbox="assets/design-cuoinam-wide.webp" data-caption="Banner ngang chương trình 'Mua 1 Tặng 1 – Nhà sang đón Tết' cho cover Fanpage và Website.">
-                <div class="gallery-item__media">
-                  <img src="assets/design-cuoinam-wide.webp" alt="Banner chiến dịch Cuối năm sắm đèn" />
-                </div>
-                <div class="gallery-item__footer">
-                  <span class="gallery-item__title">Cover Chiến Dịch · Cuối Năm Sắm Đèn</span>
-                  <span class="gallery-item__cat">Cover / Banner</span>
-                </div>
-              </article>
-
-              <article class="gallery-item" data-lightbox="assets/design-fnb-tet.webp" data-caption="Banner khuyến mãi dịp Tết nhấn mạnh món ăn và mức giá ưu đãi.">
-                <div class="gallery-item__media">
-                  <img src="assets/design-fnb-tet.webp" alt="Banner Sale Tết" />
-                </div>
-                <div class="gallery-item__footer">
-                  <span class="gallery-item__title">Banner Khuyến Mãi Dịp Tết</span>
-                  <span class="gallery-item__cat">Banner Sale</span>
-                </div>
-              </article>
-            </div>
-
-            <div class="solar-row solar-row--promo-trio">
-              <article class="gallery-item" data-lightbox="assets/design-khoden-sale.webp" data-caption="Kho Đèn Miền Nam — Ảnh chạy quảng cáo đầu năm, làm nổi bật chính sách miễn phí lắp đặt và giảm đến 60%.">
-                <div class="gallery-item__media">
-                  <img src="assets/design-khoden-sale.webp" alt="Thiết kế khuyến mãi Kho Đèn Miền Nam" />
-                </div>
-                <div class="gallery-item__footer">
-                  <span class="gallery-item__title">Kho Đèn Miền Nam · Siêu Sale</span>
-                  <span class="gallery-item__cat">Ảnh Ads</span>
-                </div>
-              </article>
-
-              <article class="gallery-item" data-lightbox="assets/design-cuoinam-promo.webp" data-caption="Ảnh bảng quà tặng kèm theo giá trị đơn hàng đèn bàn cao cấp.">
-                <div class="gallery-item__media">
-                  <img src="assets/design-cuoinam-promo.webp" alt="Ấn phẩm quà tặng đèn bàn cao cấp" />
-                </div>
-                <div class="gallery-item__footer">
-                  <span class="gallery-item__title">Promo Quà Tặng · Đèn Bàn</span>
-                  <span class="gallery-item__cat">Ưu đãi đơn hàng</span>
-                </div>
-              </article>
-
-              <article class="gallery-item" data-lightbox="assets/design-royal-2010.webp" data-caption="Royal Lighting — Ảnh bài đăng dịp 20/10 kèm ưu đãi 5%.">
-                <div class="gallery-item__media">
-                  <img src="assets/design-royal-2010.webp" alt="Thiết kế chiến dịch 20/10 Royal Lighting" />
-                </div>
-                <div class="gallery-item__footer">
-                  <span class="gallery-item__title">Royal Lighting · Chiến dịch 20/10</span>
-                  <span class="gallery-item__cat">Banner Dịp Lễ</span>
-                </div>
-              </article>
-            </div>
-          </div>
-        </div>
-
-        <!-- TAB 3: SOCIAL ENGAGEMENT & BRAND AWARENESS -->
-        <div class="design-panel" id="design-panel-social" role="tabpanel" aria-labelledby="tabDesignSocial">
-          <div class="design-panel__intro">
-            <h3>Ảnh Social tương tác &amp; nhận diện</h3>
-            <span>Giữ nhịp đăng đều cho Fanpage &amp; Instagram qua nhiều ngành (tiêu dùng, giáo dục, F&amp;B, nội thất)</span>
-          </div>
-
-          <div class="solar-showcase">
-            <div class="solar-row solar-row--trio-eq">
-              <article class="gallery-item" data-lightbox="assets/design-playmore.webp" data-caption="Ảnh bài đăng tương tác Facebook cho chiến dịch sản phẩm tiêu dùng nhanh.">
-                <div class="gallery-item__media">
-                  <img src="assets/design-playmore.webp" alt="Social Post tương tác Play More" />
-                </div>
-                <div class="gallery-item__footer">
-                  <span class="gallery-item__title">Play More · Bài đăng tương tác</span>
-                  <span class="gallery-item__cat">Tiêu dùng nhanh</span>
-                </div>
-              </article>
-
-              <article class="gallery-item" data-lightbox="assets/design-edu-art.webp" data-caption="The Legend Art (The Sun Avenue) — Ảnh bài đăng tuyển sinh khóa học mỹ thuật.">
-                <div class="gallery-item__media">
-                  <img src="assets/design-edu-art.webp" alt="Thiết kế tuyển sinh The Legend Art" />
-                </div>
-                <div class="gallery-item__footer">
-                  <span class="gallery-item__title">The Legend Art · Tuyển sinh</span>
-                  <span class="gallery-item__cat">Giáo dục</span>
-                </div>
-              </article>
-
-              <article class="gallery-item" data-lightbox="assets/design-food-healthy.webp" data-caption="Thiết kế bài đăng 'Ăn sạch – Sống khỏe' giới thiệu thực đơn salad tươi với tông xanh lá nổi bật.">
-                <div class="gallery-item__media">
-                  <img src="assets/design-food-healthy.webp" alt="Thiết kế bài đăng Ăn sạch Sống khỏe" />
-                </div>
-                <div class="gallery-item__footer">
-                  <span class="gallery-item__title">Ăn sạch · Sống khỏe</span>
-                  <span class="gallery-item__cat">F&amp;B</span>
-                </div>
-              </article>
-            </div>
-
-            <div class="solar-row solar-row--pair-eq">
-              <article class="gallery-item" data-lightbox="assets/design-noithat-phongngu.webp" data-caption="Thiết kế bài đăng tương tác chọn phong cách phòng ngủ 'Không gian nào chuẩn gu bạn?'.">
-                <div class="gallery-item__media">
-                  <img src="assets/design-noithat-phongngu.webp" alt="Thiết kế bài đăng Không gian nào chuẩn gu bạn" />
-                </div>
-                <div class="gallery-item__footer">
-                  <span class="gallery-item__title">Không gian chuẩn gu bạn</span>
-                  <span class="gallery-item__cat">Mini-game / Tương tác</span>
-                </div>
-              </article>
-
-              <article class="gallery-item" data-lightbox="assets/design-royal-vanhoa.webp" data-caption="Royal Lighting — Ảnh chúc mừng Ngày Văn Hóa Việt Nam 24/11.">
-                <div class="gallery-item__media">
-                  <img src="assets/design-royal-vanhoa.webp" alt="Thiết kế Ngày Văn Hóa Việt Nam Royal Lighting" />
-                </div>
-                <div class="gallery-item__footer">
-                  <span class="gallery-item__title">Royal Lighting · Ngày Văn Hóa VN</span>
-                  <span class="gallery-item__cat">Nhận diện dịp lễ</span>
-                </div>
-              </article>
-            </div>
-          </div>
-        </div>
-
-        <!-- TAB 4: PRINT COLLATERAL & CATALOGUE / PROFILE PDF -->
-        <div class="design-panel" id="design-panel-print" role="tabpanel" aria-labelledby="tabDesignPrint">
-          <div class="design-panel__intro">
-            <h3>Catalogue sản phẩm, Hồ sơ năng lực (PDF) &amp; Ấn phẩm tại cửa hàng</h3>
-            <span>Dàn trang tài liệu gửi khách dự án B2B và ấn phẩm in ấn trưng bày tại showroom</span>
-          </div>
-
-          <div class="pub-grid">
-            <article class="pub-card" data-lightbox="assets/profile-hoanggia-cover.webp" data-caption="Hoàng Gia Lighting — Bìa Hồ sơ năng lực (Company Profile 2025, 36 trang).">
-              <div class="pub-card__media">
-                <img src="assets/profile-hoanggia-cover.webp" alt="Bìa Company Profile Hoàng Gia Lighting 2025" />
+              <div class="showroom-feature__info">
+                <span class="proof-card__tag">Ấn phẩm in ấn &amp; Tài liệu bán hàng B2B</span>
+                <h4>Dàn trang trọn bộ gửi khách dự án &amp; trưng bày tại điểm bán</h4>
+                <p>
+                  Ngoài bộ ảnh chạy kênh online, mình nhận dàn trang hoàn chỉnh <strong>Catalogue sản phẩm</strong>, <strong>Hồ sơ năng lực (Profile PDF)</strong>, <strong>Proposal trình bày phương án dự án</strong> cùng các ấn phẩm trưng bày tại showroom như <strong>Bảng QR đánh giá Google Map, Standee, Voucher</strong>.
+                </p>
+                <a href="#contact" class="btn btn--outline btn--sm">Nhắn mình xem file PDF đầy đủ</a>
               </div>
-              <div class="pub-card__meta">
-                <div class="pub-card__brand">Hoàng Gia Lighting</div>
-                <div class="pub-card__title">Bìa Hồ sơ năng lực 2025</div>
-              </div>
-            </article>
-
-            <article class="pub-card" data-lightbox="assets/profile-hoanggia-achievements.webp" data-caption="Hoàng Gia Lighting — Trang Thành tích nổi bật (trang 7) trong Hồ sơ năng lực 2025.">
-              <div class="pub-card__media">
-                <img src="assets/profile-hoanggia-achievements.webp" alt="Trang Thành tích nổi bật trong Profile Hoàng Gia Lighting" />
-              </div>
-              <div class="pub-card__meta">
-                <div class="pub-card__brand">Hoàng Gia Lighting</div>
-                <div class="pub-card__title">Trang Thành tích nổi bật</div>
-              </div>
-            </article>
-
-            <article class="pub-card" data-lightbox="assets/profile-hoanggia-clients.webp" data-caption="Hoàng Gia Lighting — Trang Khách hàng tiêu biểu và hình ảnh showroom trong Hồ sơ năng lực 2025.">
-              <div class="pub-card__media">
-                <img src="assets/profile-hoanggia-clients.webp" alt="Trang Khách hàng tiêu biểu trong Profile Hoàng Gia Lighting" />
-              </div>
-              <div class="pub-card__meta">
-                <div class="pub-card__brand">Hoàng Gia Lighting</div>
-                <div class="pub-card__title">Trang Khách hàng tiêu biểu</div>
-              </div>
-            </article>
-
-            <article class="pub-card" data-lightbox="assets/catalogue-sohobi-cover.webp" data-caption="SOHOBI Lighting — Bìa Catalogue 2026 (33 trang) giới thiệu giải pháp đèn pha LED ngoài trời.">
-              <div class="pub-card__media">
-                <img src="assets/catalogue-sohobi-cover.webp" alt="Bìa Catalogue SOHOBI Lighting 2026" />
-              </div>
-              <div class="pub-card__meta">
-                <div class="pub-card__brand">SOHOBI Lighting</div>
-                <div class="pub-card__title">Bìa Catalogue 2026</div>
-              </div>
-            </article>
-
-            <article class="pub-card" data-lightbox="assets/catalogue-sohobi-inside.webp" data-caption="SOHOBI Lighting — Trang giới thiệu giải pháp chiếu sáng kho xưởng &amp; hạ tầng trong Catalogue 2026.">
-              <div class="pub-card__media">
-                <img src="assets/catalogue-sohobi-inside.webp" alt="Trang giới thiệu trong Catalogue SOHOBI Lighting" />
-              </div>
-              <div class="pub-card__meta">
-                <div class="pub-card__brand">SOHOBI Lighting</div>
-                <div class="pub-card__title">Trang Giải pháp chiếu sáng</div>
-              </div>
-            </article>
-          </div>
-
-          <div class="showroom-feature">
-            <article class="gallery-item" data-lightbox="assets/design-googlemap-qr.webp" data-caption="Thiết kế bảng QR đặt tại showroom, tặng ưu đãi 5% để khuyến khích khách đánh giá trên Google Map.">
-              <div class="gallery-item__media">
-                <img src="assets/design-googlemap-qr.webp" alt="Thiết kế bảng QR đánh giá Google Map" />
-              </div>
-              <div class="gallery-item__footer">
-                <span class="gallery-item__title">Bảng QR Đánh Giá Google Map</span>
-                <span class="gallery-item__cat">Ấn phẩm showroom</span>
-              </div>
-            </article>
-
-            <div class="showroom-feature__info">
-              <span class="proof-card__tag">Ấn phẩm in ấn &amp; Tài liệu doanh nghiệp</span>
-              <h4>Dàn trang trọn bộ gửi khách dự án &amp; trưng bày tại điểm bán</h4>
-              <p>
-                Ngoài bộ ảnh chạy kênh online, mình nhận dàn trang hoàn chỉnh <strong>Catalogue sản phẩm</strong>, <strong>Hồ sơ năng lực (Profile PDF)</strong> cho khách hàng B2B/dự án cùng các ấn phẩm đặt tại cửa hàng như <strong>Bảng QR đánh giá Google Map, Standee, Voucher</strong>.
-              </p>
-              <a href="#contact" class="btn btn--outline btn--sm">Nhắn mình xem file PDF đầy đủ</a>
             </div>
           </div>
         </div>
@@ -1216,12 +1374,15 @@
   <!-- Fullscreen Lightbox Modal -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Xem hình ảnh phóng to">
     <button class="lightbox__close" id="lightboxClose" aria-label="Đóng xem ảnh">&times;</button>
+    <button class="lightbox__nav lightbox__nav--prev" id="lightboxPrev" aria-label="Ảnh trước" hidden>&#8249;</button>
+    <button class="lightbox__nav lightbox__nav--next" id="lightboxNext" aria-label="Ảnh tiếp theo" hidden>&#8250;</button>
     <div class="lightbox__inner">
+      <span class="lightbox__counter" id="lightboxCounter" hidden></span>
       <img src="" alt="" class="lightbox__img" id="lightboxImg" />
       <p class="lightbox__caption" id="lightboxCaption"></p>
     </div>
   </div>
 
-  <script src="script.js?v=10"></script>
+  <script src="script.js?v=12"></script>
 </body>
 </html>

@@ -21,9 +21,10 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 2. Design & Publication Purpose Tabs (Section 04)
+  // 2. Design & Publication Purpose Filter (Default = All 4 groups stacked)
   const designTabs = document.querySelectorAll('.design-tab');
-  const designPanels = document.querySelectorAll('.design-panel');
+  const designGroupsWrap = document.getElementById('designGroups');
+  const designGroups = document.querySelectorAll('.design-group');
 
   designTabs.forEach((tab) => {
     tab.addEventListener('click', () => {
@@ -33,29 +34,129 @@ document.addEventListener('DOMContentLoaded', () => {
         t.classList.toggle('is-active', active);
         t.setAttribute('aria-selected', String(active));
       });
-      designPanels.forEach((panel) => {
-        panel.classList.toggle('is-active', panel.id === `design-panel-${target}`);
+
+      const isAll = target === 'all';
+      designGroupsWrap?.classList.toggle('is-filtered', !isAll);
+      designGroups.forEach((group) => {
+        const visible = isAll || group.dataset.group === target;
+        group.classList.toggle('is-hidden', !visible);
       });
     });
   });
 
-  // 3. Fullscreen Image Lightbox
+  // 3. Fullscreen Image & Multi-Slide Album Lightbox
   const lightbox = document.getElementById('lightbox');
   const lightboxImg = document.getElementById('lightboxImg');
   const lightboxCaption = document.getElementById('lightboxCaption');
   const lightboxClose = document.getElementById('lightboxClose');
+  const lightboxPrev = document.getElementById('lightboxPrev');
+  const lightboxNext = document.getElementById('lightboxNext');
+  const lightboxCounter = document.getElementById('lightboxCounter');
+
+  const albums = {
+    'sohobi-knowledge': [
+      {
+        src: 'assets/album-sohobi-1.webp',
+        caption: 'SOHOBI Lighting (1/6) — Ảnh bìa album kiến thức: Công suất & góc chiếu chuẩn cho đèn pha chiếu sáng ngoài trời.'
+      },
+      {
+        src: 'assets/album-sohobi-2.webp',
+        caption: 'SOHOBI Lighting (2/6) — Bảng xác định công suất đèn pha ngoài trời theo chiều cao lắp đặt (4–12m ↔ 50–300W).'
+      },
+      {
+        src: 'assets/album-sohobi-3.webp',
+        caption: 'SOHOBI Lighting (3/6) — Tiêu chuẩn độ rọi (Lux) cho từng khu vực kho bãi, bốc xếp, đường nội bộ (TCVN 7114-3 · EN 12464-2 · IES).'
+      },
+      {
+        src: 'assets/album-sohobi-4.webp',
+        caption: 'SOHOBI Lighting (4/6) — Cách chọn góc chiếu đèn pha: 30°–60° chiếu xa tập trung vs 90°–120° chiếu rộng đồng đều.'
+      },
+      {
+        src: 'assets/album-sohobi-5.webp',
+        caption: 'SOHOBI Lighting (5/6) — Cách kết hợp công suất & góc chiếu để giảm số lượng đèn và tối ưu điện năng.'
+      },
+      {
+        src: 'assets/album-sohobi-6.webp',
+        caption: 'SOHOBI Lighting (6/6) — 3 lỗi kỹ thuật cần tránh khi chọn công suất và góc chiếu đèn pha ngoài trời.'
+      }
+    ],
+    'lighting-proposal': [
+      {
+        src: 'assets/proposal-lighting-1.webp',
+        caption: 'Lighting Design Proposal · Phú Cường Palace × Hoàng Gia Lighting — Trang bìa hồ sơ đề xuất phương án chiếu sáng.'
+      },
+      {
+        src: 'assets/proposal-lighting-5.webp',
+        caption: 'Lighting Design Proposal (Trang 05) — Vật liệu hoàn thiện: mâm đèn vàng hồng bóng, cánh bướm thủy tinh & inox, bóng COB 3 chế độ.'
+      },
+      {
+        src: 'assets/proposal-lighting-7.webp',
+        caption: 'Lighting Design Proposal (Trang 07) — Phương án đèn đứng Sảnh chờ tầng 1 kèm kích thước, vật liệu và phối cảnh.'
+      },
+      {
+        src: 'assets/proposal-lighting-9.webp',
+        caption: 'Lighting Design Proposal (Trang 09) — Phương án 2 đèn vách nhựa Resin vân đá cho Sảnh chờ tầng 1 & 2.'
+      },
+      {
+        src: 'assets/proposal-lighting-11.webp',
+        caption: 'Lighting Design Proposal (Trang 11) — Phương án 2 đèn thả khung kim loại xi & giấy cho Sảnh chờ tầng 1.'
+      },
+      {
+        src: 'assets/proposal-lighting-18.webp',
+        caption: 'Lighting Design Proposal (Trang 18) — Phương án 1 đèn vách thủy tinh SL 14 cho Sảnh tiệc tầng 2.'
+      }
+    ]
+  };
+
+  let activeAlbum = null;
+  let activeAlbumIndex = 0;
+
+  const renderLightboxFrame = () => {
+    if (!activeAlbum) return;
+    const item = activeAlbum[activeAlbumIndex];
+    lightboxImg.src = item.src;
+    lightboxImg.alt = item.caption;
+    lightboxCaption.textContent = item.caption;
+    if (lightboxCounter) {
+      lightboxCounter.textContent = `Ảnh ${activeAlbumIndex + 1} / ${activeAlbum.length}`;
+      lightboxCounter.hidden = false;
+    }
+    if (lightboxPrev) lightboxPrev.hidden = false;
+    if (lightboxNext) lightboxNext.hidden = false;
+  };
 
   const openLightbox = (src, caption) => {
+    activeAlbum = null;
     lightboxImg.src = src;
     lightboxImg.alt = caption || 'Hình ảnh dự án';
     lightboxCaption.textContent = caption || '';
+    if (lightboxCounter) lightboxCounter.hidden = true;
+    if (lightboxPrev) lightboxPrev.hidden = true;
+    if (lightboxNext) lightboxNext.hidden = true;
     lightbox.classList.add('is-open');
     document.body.style.overflow = 'hidden';
+  };
+
+  const openAlbumLightbox = (albumKey, startIndex = 0) => {
+    const list = albums[albumKey];
+    if (!list || !list.length) return;
+    activeAlbum = list;
+    activeAlbumIndex = Math.max(0, Math.min(startIndex, list.length - 1));
+    renderLightboxFrame();
+    lightbox.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+  };
+
+  const stepAlbum = (delta) => {
+    if (!activeAlbum) return;
+    activeAlbumIndex = (activeAlbumIndex + delta + activeAlbum.length) % activeAlbum.length;
+    renderLightboxFrame();
   };
 
   const closeLightbox = () => {
     lightbox.classList.remove('is-open');
     document.body.style.overflow = '';
+    activeAlbum = null;
   };
 
   document.querySelectorAll('[data-lightbox]').forEach((el) => {
@@ -64,14 +165,32 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  document.querySelectorAll('[data-album]').forEach((el) => {
+    el.addEventListener('click', () => {
+      const idx = Number.parseInt(el.dataset.albumIndex || '0', 10) || 0;
+      openAlbumLightbox(el.dataset.album, idx);
+    });
+  });
+
+  lightboxPrev?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    stepAlbum(-1);
+  });
+
+  lightboxNext?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    stepAlbum(1);
+  });
+
   lightboxClose?.addEventListener('click', closeLightbox);
   lightbox?.addEventListener('click', (e) => {
     if (e.target === lightbox) closeLightbox();
   });
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && lightbox.classList.contains('is-open')) {
-      closeLightbox();
-    }
+    if (!lightbox.classList.contains('is-open')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft' && activeAlbum) stepAlbum(-1);
+    if (e.key === 'ArrowRight' && activeAlbum) stepAlbum(1);
   });
 
   // 4. Interactive Brief Composer (Static-friendly Email & Zalo flow)
