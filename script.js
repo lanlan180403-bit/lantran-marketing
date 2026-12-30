@@ -105,6 +105,24 @@ document.addEventListener('DOMContentLoaded', () => {
         src: 'assets/proposal-lighting-18.webp',
         caption: 'Lighting Design Proposal (Trang 18) — Phương án 1 đèn vách thủy tinh SL 14 cho Sảnh tiệc tầng 2.'
       }
+    ],
+    'landing-hoanggia': [
+      {
+        src: 'assets/landing-hoanggia-khuyenmai.webp',
+        caption: 'Landing Page Hoàng Gia Lighting (1/4) — Màn hình mở đầu chiến dịch Cuối năm sắm đèn · Mua 1 tặng 1.'
+      },
+      {
+        src: 'assets/landing-hoanggia-2.webp',
+        caption: 'Landing Page Hoàng Gia Lighting (2/4) — Khu vực Quà tặng theo hóa đơn kèm ô tra cứu quà theo ngân sách.'
+      },
+      {
+        src: 'assets/landing-hoanggia-3.webp',
+        caption: 'Landing Page Hoàng Gia Lighting (3/4) — Quy trình 4 bước từ đặt đơn, khảo sát đến lắp đặt hoàn thiện.'
+      },
+      {
+        src: 'assets/landing-hoanggia-4.webp',
+        caption: 'Landing Page Hoàng Gia Lighting (4/4) — Bảng sản phẩm Quạt trần kèm thông số kỹ thuật, giá ưu đãi và nút thêm vào đơn.'
+      }
     ]
   };
 
