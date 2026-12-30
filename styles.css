@@ -1346,16 +1346,43 @@ button {
   line-height: 1.2;
 }
 
+.exp-sectors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.exp-sector {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.36rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--aqua-mist);
+  background-color: rgba(133, 206, 206, 0.12);
+  border: 1px solid rgba(133, 206, 206, 0.28);
+}
+
 .timeline-item__org {
   font-size: 0.86rem;
   color: rgba(243, 250, 250, 0.72);
   margin-top: 0.2rem;
 }
 
+.timeline-item__sector {
+  font-size: 0.82rem;
+  color: var(--aqua-splash);
+  margin-top: 0.35rem;
+  font-weight: 500;
+}
+
 .timeline-item__desc {
   font-size: 0.89rem;
   color: rgba(243, 250, 250, 0.82);
-  margin-top: 0.65rem;
+  margin-top: 0.55rem;
   font-weight: 300;
   line-height: 1.65;
 }
